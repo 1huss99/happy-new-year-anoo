@@ -1,21 +1,113 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050711"><title>Happy New Year Anoo 2027</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>Happy New Year D. Noor</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow:hidden}body{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#202747,#0a1022 48%,#03050b);color:#fff;font-family:Georgia,serif}canvas{position:fixed;inset:0;width:100%;height:100%}.panel{position:relative;z-index:1;width:min(92vw,680px);padding:clamp(24px,5vh,52px) 20px;text-align:center;border:1px solid #d7b87555;background:linear-gradient(145deg,#ffffff0d,#ffffff03);box-shadow:0 25px 90px #0008,inset 0 0 45px #ffe2a408;backdrop-filter:blur(5px)}.panel:before,.panel:after{content:"";position:absolute;width:42px;height:42px;border-color:#e9cc8c;border-style:solid}.panel:before{top:9px;left:9px;border-width:1px 0 0 1px}.panel:after{right:9px;bottom:9px;border-width:0 1px 1px 0}.eyebrow{font:600 10px Arial;letter-spacing:.45em;text-transform:uppercase;color:#dfc88e;margin:0 0 22px}h1{font-size:clamp(34px,8vw,65px);font-style:italic;font-weight:400;margin:0;color:#fff5d9;text-shadow:0 0 18px #ffe1a077}.year{font:700 clamp(100px,24vw,190px)/.95 Arial;letter-spacing:-.09em;margin:8px 0 12px;padding-right:.08em;background:linear-gradient(#fff8d8,#f6d98d 38%,#c88a38 75%,#fff0bd);color:transparent;background-clip:text;filter:drop-shadow(0 0 22px #f1b95766)}.name{font:500 clamp(17px,4vw,25px) Arial;letter-spacing:.48em;padding-left:.48em;color:#f6dfaa;text-transform:uppercase}.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px auto 17px;color:#d7b875}.ornament:before,.ornament:after{content:"";width:min(20vw,105px);height:1px;background:linear-gradient(90deg,transparent,#b9965a)}.ornament:after{transform:scaleX(-1)}.wish{max-width:430px;margin:auto;color:#d9d9e3;font:italic clamp(14px,3.4vw,19px)/1.6 Arial}.count{display:flex;justify-content:center;gap:clamp(10px,4vw,28px);margin:22px auto 0;font-family:Arial}.unit strong{display:block;color:#f2d89d;font-size:clamp(20px,5vw,29px);font-weight:500;font-variant-numeric:tabular-nums}.unit span{display:block;margin-top:5px;color:#9c9eae;font-size:9px;letter-spacing:.2em;text-transform:uppercase}button{margin-top:26px;padding:13px 25px;border:1px solid #edcf8fc9;border-radius:999px;background:#fff1c412;color:#f8e6bd;font:13px Arial;letter-spacing:.12em}.signature{position:fixed;z-index:1;bottom:16px;left:0;right:0;text-align:center;color:#dddacd99;font:10px Arial;letter-spacing:.3em;text-transform:uppercase}@media(max-height:650px){.panel{padding:17px}.eyebrow{margin-bottom:12px}.ornament{margin:12px}.count{margin-top:12px}button{margin-top:14px}.signature{bottom:6px}}
-</style></head><body><canvas id="sky"></canvas>
-<main class="panel"><p class="eyebrow">A little magic for a brand new year</p><h1>Happy New Year</h1><div class="year">2027</div><div class="name">Anoo</div><div class="ornament">✧</div><p class="wish">May the year ahead bring you wonder, joy, and a thousand beautiful reasons to smile.</p><div class="count" id="count"><div class="unit"><strong id="d">00</strong><span>Days</span></div><div class="unit"><strong id="h">00</strong><span>Hours</span></div><div class="unit"><strong id="m">00</strong><span>Minutes</span></div><div class="unit"><strong id="s">00</strong><span>Seconds</span></div></div><button id="wish">MAKE A WISH ✧</button></main><div class="signature">A new chapter · 2027</div>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Georgia,"Times New Roman",serif;color:#fff;
+  background:radial-gradient(ellipse at 50% 42%,#17294a 0%,#0b1730 48%,#030914 100%);
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.moon{
+  position:fixed;z-index:1;top:9%;right:13%;width:clamp(55px,13vw,105px);
+  aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#fffde9 0%,#f5e9bd 48%,#c9c3a5 76%,#7e8795 100%);
+  box-shadow:0 0 24px 8px #f4e9bd44,0 0 75px 18px #c5d6ff20;
+}
+.moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:
+ radial-gradient(circle at 65% 28%,#a9a58e55 0 5%,transparent 6%),
+ radial-gradient(circle at 35% 65%,#99978344 0 8%,transparent 9%),
+ radial-gradient(circle at 70% 72%,#aaa68e44 0 4%,transparent 5%)}
+.content{
+ position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;padding:24px 18px 34px;text-align:center;
+}
+.kicker{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.34em;color:#e8d8a7;margin-bottom:13px}
+h1{font-size:clamp(25px,7vw,46px);font-style:italic;font-weight:400;margin:0 0 7px;color:#fff8df;text-shadow:0 0 22px #f4d88a55}
+.year{font:700 clamp(54px,15vw,92px)/1 Arial,sans-serif;letter-spacing:-.055em;
+ color:#f4d58b;text-shadow:0 0 22px #e9bb5c66;margin:0 0 15px}
+.sub{font:12px Arial,sans-serif;letter-spacing:.28em;color:#f0dfb6;margin-bottom:25px}
+.card{
+ width:min(88vw,390px);padding:24px 18px 22px;border:1px solid #d9c58b77;
+ border-radius:18px;background:linear-gradient(145deg,#15213b99,#091326aa);
+ box-shadow:0 15px 55px #0005,inset 0 0 35px #d5c0800b;backdrop-filter:blur(5px)
+}
+.message{font:italic clamp(13px,3.7vw,16px)/1.6 Arial,sans-serif;color:#e4e8f1;margin:0 0 23px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:330px;margin:auto}
+.unit strong{display:block;font:500 clamp(23px,6vw,31px)/1.2 Arial,sans-serif;color:#f4d99a;font-variant-numeric:tabular-nums}
+.unit span{display:block;margin-top:6px;font:9px Arial,sans-serif;letter-spacing:.16em;color:#aeb9cc}
+.footer{font:10px Arial,sans-serif;letter-spacing:.23em;color:#9da9bd;margin-top:22px}
+#names{position:fixed;z-index:4;left:0;right:0;top:17%;text-align:center;pointer-events:none;
+ font:600 clamp(22px,6vw,38px) Georgia,serif;color:#ffe8a9;text-shadow:0 0 12px #ffd66d,0 0 28px #f3b94c;opacity:0}
+#fireworks{position:fixed;inset:0;z-index:3;pointer-events:none}
+@keyframes appear{0%{opacity:0;transform:translateY(12px) scale(.9)}20%,75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(1.04)}}
+#names.show{animation:appear 2.5s ease both}
+#fireButton{
+  margin-top:22px;padding:12px 34px;border:1px solid #e8d39a;border-radius:999px;
+  background:linear-gradient(135deg,#e8d39a,#b88a3c);color:#10182a;
+  font:700 13px Arial,sans-serif;letter-spacing:.22em;box-shadow:0 0 22px #e8c66a55;
+  cursor:pointer;touch-action:manipulation
+}
+#fireButton:active{transform:scale(.96)}
+@media(max-height:650px){.content{padding-top:12px;padding-bottom:16px}.card{padding:16px}.sub{margin-bottom:14px}.message{margin-bottom:14px}.footer{margin-top:13px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="moon"></div><canvas id="fireworks"></canvas>
+<div id="names"></div>
+<main class="content">
+  <div class="kicker">A QUIET NIGHT • A NEW BEGINNING</div>
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+  <div class="sub">D. NOOR</div>
+  <section class="card">
+    <p class="message">May the year ahead be filled with light, joy, and beautiful moments.</p>
+    <div class="timer">
+      <div class="unit"><strong id="days">00</strong><span>DAYS</span></div>
+      <div class="unit"><strong id="hours">00</strong><span>HOURS</span></div>
+      <div class="unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+      <div class="unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+    <button id="fireButton" type="button">FIRE ✦</button>
+  </section>
+  <div class="footer">HAPPY NEW YEAR D. NOOR</div>
+</main>
 <script>
-const c=document.getElementById('sky'),x=c.getContext('2d');let w,h,stars=[],bits=[],labels=[];
-const words=['Anoo','Anoon','نوارة عمري','بقبق'];let wordIndex=0;
-function size(){w=innerWidth;h=innerHeight;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:115},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.2,p:Math.random()*6}))}
-addEventListener('resize',size);size();
-function boom(a=Math.random()*w,b=Math.random()*h*.48,word=words[wordIndex++%words.length]){let hue=[39,45,49,205,350][Math.floor(Math.random()*5)];for(let i=0;i<85;i++){let q=2*Math.PI*i/85,v=1+Math.random()*3;bits.push({x:a,y:b,vx:Math.cos(q)*v,vy:Math.sin(q)*v,l:78,hue,r:Math.random()*1.7+.7})}labels.push({x:a,y:b-35,word,start:performance.now()+650,life:3300})}
-function draw(now){x.clearRect(0,0,w,h);for(let s of stars){s.p+=.02;x.globalAlpha=.25+.5*(.5+.5*Math.sin(s.p));x.fillStyle='#fff0c8';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
-for(let i=bits.length-1;i>=0;i--){let p=bits[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.l--;x.globalAlpha=Math.max(0,p.l/78);x.fillStyle=`hsl(${p.hue} 92% 72%)`;x.shadowBlur=13;x.shadowColor=x.fillStyle;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();if(p.l<=0)bits.splice(i,1)}
-for(let i=labels.length-1;i>=0;i--){let q=labels[i],elapsed=now-q.start;if(elapsed<0)continue;let alpha=Math.min(1,elapsed/350,Math.max(0,(q.life-elapsed)/650));x.save();x.globalAlpha=alpha;x.textAlign='center';x.textBaseline='middle';let arabic=/[\u0600-\u06FF]/.test(q.word);let fs=Math.min(36,Math.max(20,w*.065));x.font=`bold ${fs}px ${arabic?'Tahoma, Arial':'Georgia, serif'}`;x.fillStyle='#fff0b9';x.shadowColor='#f5bd52';x.shadowBlur=22;x.fillText(q.word,q.x,q.y);x.restore();if(elapsed>q.life)labels.splice(i,1)}
-x.globalAlpha=1;x.shadowBlur=0;requestAnimationFrame(draw)}
-requestAnimationFrame(draw);
-setInterval(()=>boom(),1900);setTimeout(()=>boom(w*.18,h*.25),350);setTimeout(()=>boom(w*.82,h*.22),1100);
-const end=new Date('2027-01-01T00:00:00+03:00').getTime();function tick(){let t=Math.max(0,end-Date.now()),v=[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60];['d','h','m','s'].forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,'0'));if(!t)document.getElementById('count').style.display='none'}tick();setInterval(tick,1000);
-document.getElementById('wish').onclick=()=>{for(let i=0;i<8;i++)setTimeout(()=>boom(w*(.12+Math.random()*.76),h*(.12+Math.random()*.42)),i*550)};
-</script></body></html>
+const sky=document.getElementById('sky'),ctx=sky.getContext('2d');
+let stars=[];
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ sky.width=innerWidth*dpr;sky.height=innerHeight*dpr;sky.style.width=innerWidth+'px';sky.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.floor(innerWidth*innerHeight/4200)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random(),s:Math.random()*.012+.003}));
+}
+function drawStars(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of stars){p.a+=p.s;if(p.a>1||p.a<0)p.s*=-1;ctx.globalAlpha=.35+Math.abs(Math.sin(p.a*Math.PI))*.6;ctx.fillStyle='#fff4d6';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(drawStars)}
+addEventListener('resize',resize);resize();drawStars();
+const target=new Date('2027-01-01T00:00:00');
+function tick(){let n=Math.max(0,target-Date.now()),d=Math.floor(n/86400000);n%=86400000;let h=Math.floor(n/3600000);n%=3600000;let m=Math.floor(n/60000);let s=Math.floor(n%60000/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
+tick();setInterval(tick,1000);
+// Gentle celebratory bursts and a name after each burst.
+const fw=document.getElementById('fireworks'),f=fw.getContext('2d');let particles=[];
+function fit(){fw.width=innerWidth;fw.height=innerHeight}fit();addEventListener('resize',fit);
+const names=['Anoo','Anoon','نوارة عمري','بقبق'];let nameIndex=0;
+const colors=[350,45,125,190,225,275,315];
+let colorIndex=0;
+function burst(){
+ const x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.18+Math.random()*.38),h=colors[colorIndex%colors.length];colorIndex++;
+ for(let i=0;i<64;i++){let a=Math.PI*2*i/64,v=1.1+Math.random()*2.7;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*20,max:75,h})}
+ const el=document.getElementById('names');el.textContent=names[nameIndex%names.length];nameIndex++;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+}
+function animate(){f.clearRect(0,0,fw.width,fw.height);particles=particles.filter(p=>p.life-->0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.99;p.vy*=.99;f.globalAlpha=Math.max(0,p.life/p.max);f.fillStyle=`hsl(${p.h},90%,75%)`;f.beginPath();f.arc(p.x,p.y,1.7,0,Math.PI*2);f.fill()}f.globalAlpha=1;requestAnimationFrame(animate)}
+animate();setTimeout(burst,1800);setInterval(burst,5200);
+document.getElementById('fireButton').addEventListener('click',burst);
+</script>
+</body>
+</html>
