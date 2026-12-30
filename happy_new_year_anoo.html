@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
+<title>Happy New Year Anoo</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,serif;color:#fff;background:radial-gradient(ellipse at 50% 35%,#18203b 0%,#090d1d 48%,#03040a 100%);display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.scene{position:relative;z-index:1;text-align:center;width:min(96vw,900px);padding:24px 10px}
+.kicker{font:600 clamp(12px,2vw,16px) Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#d9c58a;margin-bottom:18px}
+h1{font-size:clamp(36px,8vw,76px);font-weight:400;font-style:italic;line-height:1.05;margin:0 0 4px;color:#fff5df;text-shadow:0 0 12px #fff,0 0 30px #f3c76d,0 0 55px #d58b35}
+.year{font:900 clamp(92px,23vw,230px)/.95 Arial,sans-serif;letter-spacing:-.07em;background:linear-gradient(#fff7c9 8%,#ffd66c 42%,#d88919 75%,#fff0a7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #ffbf43) drop-shadow(0 0 28px #a85c12);margin:10px 0 16px}
+.name{font:500 clamp(22px,5vw,40px) Arial,sans-serif;letter-spacing:.18em;color:#ffe7ad;text-shadow:0 0 15px #ffcb69}
+.line{width:min(220px,55vw);height:1px;background:linear-gradient(90deg,transparent,#e9c879,transparent);margin:24px auto}
+.wish{font:italic clamp(15px,3vw,21px) Arial,sans-serif;color:#d9dced;letter-spacing:.04em}
+button{margin-top:26px;border:1px solid #d9bd79;border-radius:999px;padding:12px 22px;color:#ffe9b4;background:#ffffff0b;font-size:14px;letter-spacing:.08em;backdrop-filter:blur(8px)}
+button:active{transform:scale(.97)}
+footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#8e94aa;font:11px Arial,sans-serif;letter-spacing:.12em;z-index:1}
+@media(max-height:560px){.scene{padding:5px}.kicker{margin-bottom:8px}.year{margin:4px 0}.line{margin:12px auto}button{margin-top:12px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main class="scene">
+  <div class="kicker">A night to remember</div>
+  <h1>Happy New Year</h1>
+  <div class="year">2027</div>
+  <div class="name">ANOO</div>
+  <div class="line"></div>
+  <div class="wish">May your year sparkle with beautiful moments.</div>
+  <button id="celebrate">Make a wish ✨</button>
+</main>
+<footer>WITH LOVE &amp; SPARKLES · 2027</footer>
+<script>
+const c=document.getElementById('sky'),ctx=c.getContext('2d');let w,h,stars=[],sparks=[];
+function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;stars=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random()}))}
+addEventListener('resize',resize);resize();
+function burst(x=Math.random()*w,y=Math.random()*h*.55){let hue=[38,45,190,350][Math.floor(Math.random()*4)];for(let i=0;i<85;i++){let a=Math.PI*2*i/85, speed=Math.random()*3+1.2;sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:65+Math.random()*25,max:90,hue,size:Math.random()*2+1})}}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=.025;ctx.globalAlpha=.35+.45*Math.abs(Math.sin(s.a));ctx.fillStyle='#fff4cf';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+for(let i=sparks.length-1;i>=0;i--){let p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue} 100% 70%)`;ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)sparks.splice(i,1)}ctx.shadowBlur=0;ctx.globalAlpha=1;requestAnimationFrame(draw)}
+draw();setInterval(()=>burst(),1150);setTimeout(()=>burst(w*.22,h*.25),400);setTimeout(()=>burst(w*.78,h*.22),900);
+document.getElementById('celebrate').addEventListener('click',()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(w*(.15+Math.random()*.7),h*(.12+Math.random()*.48)),i*220)});
+</script>
+</body>
+</html>
